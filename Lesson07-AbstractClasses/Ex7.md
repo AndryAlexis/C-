@@ -41,4 +41,4 @@ Me permite poder usar todos los métodos de la interface IDamageable.
 
 4. ¿Cuándo usarías una Abstract Class y cuándo una Interface? Piensa en por qué `Crate` no podría heredar de `Character` pero sí implementar `IDamageable`.
 
-Usaría un Abstract Class cuando necesite obligar que las clases hijas implementen métodos mediante la creación de métodos abstractos en la clase abstracta y una Interface cuando necesite establecer un contrato de métodos que debe tener una clase.
+Usaría un Abstract Class cuando necesite obligar que las clases hijas implementen métodos mediante la creación de métodos abstractos en la clase abstracta y una Interface cuando necesite establecer un contrato de métodos que debe tener una clase. Y porque una clase abstracta se usa para definar una entidad, en este caso la de Player y Enemy y una interface decide lo que pueden hacer. Por ejemplo, IDamagable indica que es una interface para recibir daño pero no tiene porqué estar relacionada con un Character como Player o Enemy ya que Crate también puede recibir daño y no es un Character.
