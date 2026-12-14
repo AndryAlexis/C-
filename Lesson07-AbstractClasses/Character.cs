@@ -21,6 +21,6 @@ public abstract class Character : IDamageable {
 
     public string Attack(IDamageable target) {
         target.TakeDamage(GetAttackPower());
-        return Name + " attacts for " + GetAttackPower();
+        return Name + " attacks for " + GetAttackPower();
     }
 }
