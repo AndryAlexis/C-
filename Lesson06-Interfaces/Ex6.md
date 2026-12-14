@@ -31,7 +31,7 @@ Porque no interesa que Crate se considere un personaje teniendo así todas las c
 
 2. Si tienes `IDamageable target = new Crate();`, ¿puedes llamar `target.Heal(5)`? ¿Por qué?
 
-Solo sé que es un error.
+Da error porque target es IDamageable y esa interface que funciona como contrato no contempla Heal como un método suyo.
 
 3. ¿Puede una clase implementar más de una Interface? ¿Y heredar de más de una clase?
 
