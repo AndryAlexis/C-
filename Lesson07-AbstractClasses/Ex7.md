@@ -29,15 +29,17 @@ Crate: 8 HP
 ### Preguntas para pensar
 1. ¿Qué error da `new Character()` y por qué tiene sentido que no se pueda crear un `Character` "genérico"?
 
-El error que da es "Cannot create an instance of the abstract type or interface Character" y tiene sentido no se puede instanciar un objeto de una clase abstracta.
+El error que da es "Cannot create an instance of the abstract type or interface Character" y tiene sentido no se puede instanciar un objeto de una clase abstracta porque un Character genérico no sabría qué devolver en el método GetAttackPower ya que no tiene cuerpo. Solo un Player o un Enemy lo saben porque ellos sí tienen un cuerpo para ese método.
 
 2. ¿Qué diferencia hay entre un método `abstract` y uno `virtual`? ¿Qué pasa si `Enemy` no implementa `GetAttackPower`?
 
 Un método virtual indica que puede ser sobreescrita con la palabra clave "override" en una clase hija y un método abstract no contiene código y obliga a que las clases hijas lo implementen.
 
+Si Enemy no implementa GetAttackPower no compila porque Character obliga a que sus clases hijas implementen dicho método porque es abstracto.
+
 3. `Attack` recibe un `IDamageable`, no un `Character`. ¿Qué te permite eso?
 
-Me permite poder usar todos los métodos de la interface IDamageable.
+Porque Attack sirve para atacar cualquier cosa que implemente la interface IDamageable y no solo Characters.
 
 4. ¿Cuándo usarías una Abstract Class y cuándo una Interface? Piensa en por qué `Crate` no podría heredar de `Character` pero sí implementar `IDamageable`.
 
