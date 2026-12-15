@@ -64,7 +64,24 @@ public static class TextTools {
 Console.WriteLine("hello".Shout());
 ```
 
+Una forma de arreglarlo es la siguiente:
 El error es que la clase interna string no posee el método estático "Shout()" así que no se podría usar '"hello".Shout()'. Eso es otro concepto que ahora no recuerdo. Y para poder usar el método Shout() se debería hacer lo siguiente: TextTools.Shout("hello");
+
+Otra forma sería usando Extension Methods:
+Para ello se tendría que poner la palabra clase "this" justo antes de "string" en el parámetro del método Shout. Tal que así:
+
+```csharp
+public static class TextTools {
+   public static string Shout(this string text) { // HERE IS THE CHANGE
+      return text.ToUpper() + "!";
+   }
+}
+```
+
+Con ese cambio, se estaría usando Extension Methods y ahora le clase interna string tiene un nuevo método estático sin la necesidad de haber tocado la clase original. Entonces ya tendría sentido hacer lo siguiente:
+```csharp
+Console.WriteLine("hello".Shout());
+```
 
 3. ¿Qué imprime este código?
 ```csharp
@@ -77,6 +94,6 @@ Counter.Value++;
 Console.WriteLine(Counter.Value);
 ```
 
-Imprime 3. Esto es debido a que Counter es una clase estática y su variable Value también lo es haciendo que cada vez que se llame a Value con Counter.Value, este vaya actualizando su valor. El ejemplo es la suma.
+Imprime 3. Esto es debido a que Value solo tiene una copia que pertenece a la clase y no a cada objeto.
 
 Responde las preguntas y el Repaso en `Ex8.md`.
