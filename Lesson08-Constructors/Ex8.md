@@ -78,7 +78,7 @@ public static class TextTools {
 }
 ```
 
-Con ese cambio, se estaría usando Extension Methods y ahora le clase interna string tiene un nuevo método estático sin la necesidad de haber tocado la clase original. Entonces ya tendría sentido hacer lo siguiente:
+Con ese cambio, se estaría usando Extension Methods y ahora le clase interna string aunque no tiene un nuevo método estático, el compilar lo traduce como si lo tuviera, y así parece que tiene un nuevo método estático sin la necesidad de haber tocado la clase original. Entonces ya tendría sentido hacer lo siguiente:
 ```csharp
 Console.WriteLine("hello".Shout());
 ```
