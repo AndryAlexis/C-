@@ -33,7 +33,7 @@ Crate: 8 HP
 ### Preguntas para pensar
 1. ¿Qué diferencia hay entre un field público y una property con `{ get; private set; }`?
 
-Un field público permite el completo acceso al field desde fuera de la clase ya sea por herencia o por instanciar un objeto de la clase. Una property con get y private set indica que dicha property solo permite obtener su valor pero no cambiarlo.
+Un field público permite el completo acceso al field desde fuera de la clase ya sea por herencia o por instanciar un objeto de la clase. Una property con get y private set indica que dicha property solo permite obtener su valor pero no cambiarlo a excepción de hacerlo dentro de su propia clase.
 
 2. `Character` ya es abstracta, así que nadie puede hacer `new Character(...)`. ¿Qué aporta entonces que su constructor sea `protected`?
 
@@ -41,7 +41,7 @@ Aporta que solo las clases que heredan de Character puedan usarlo. Eso es lo que
 
 3. ¿Por qué `Health` necesita `{ get; protected set; }` y no `{ get; private set; }`? Prueba a cambiarlo a `private set` y mira qué pasa con `Player.Heal`.
 
-Health necesita {get; protected set; } porque interesa que se pueda obtener su valor fuera donde sea pero que solo lo pueda modificar una clase hija, por ejemplo, la de Player porque tiene un método llamado Heal que usa el field Health de Character.
+Health necesita {get; protected set; } porque interesa que se pueda obtener su valor fuera donde sea pero que solo lo pueda modificar una clase hija y la propia clase a la que pertenece, por ejemplo, la de Player porque tiene un método llamado Heal que usa el field Health de Character.
 
 4. ¿Qué error da cada una de las tres líneas del paso 7, y por qué?
 
