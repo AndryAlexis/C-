@@ -34,6 +34,9 @@ foreach(Character character in characters) {
     Console.WriteLine(character.CurrentState());
 }
 
+player.RestoreHealth(10);
+Console.WriteLine(player.CurrentState());
+
 /*
 Elegí poner que la clase Character sea abstract porque encaja en la idea de que es una identidad que no requiere que declare un objeto de ella y para forzar a que las clases hijas declaren el método TakeDamage con su propio cuerpo así tanto Player como Enemy podría tener su propia forma de recibir daño.
 

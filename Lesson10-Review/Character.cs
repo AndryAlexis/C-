@@ -6,8 +6,7 @@ public abstract class Character : IDamagable {
     public int Health {
         get { return _health; }
         protected set {
-            Console.WriteLine(_health - value);
-            _health -= _health - value > 0 ? _health - value : _health;
+            _health = value < 0 ? 0 : value;
         }
     }
 
@@ -19,9 +18,9 @@ public abstract class Character : IDamagable {
     }
     public bool IsAlive => Health > 0;
 
-    public static int Amount = 0;
+    private static int Amount = 0;
 
-    public Character(int health, string name) {
+    protected Character(int health, string name) {
         _health = health;
         _name = name;
         Amount++;
