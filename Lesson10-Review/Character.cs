@@ -18,7 +18,7 @@ public abstract class Character : IDamagable {
     }
     public bool IsAlive => Health > 0;
 
-    private static int Amount = 0;
+    public static int Amount {get; private set; } = 0;
 
     protected Character(int health, string name) {
         _health = health;
