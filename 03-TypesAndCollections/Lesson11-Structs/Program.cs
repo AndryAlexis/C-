@@ -36,10 +36,11 @@ Console.WriteLine("unit1.Name = " + unit1.Name);
 // unit1.Position.X = 5;
 // error CS1612: Cannot modify the return value of 'Unit.Position' because it is not a variable
 
-Position unit1Position = unit1.Position;
-unit1Position.X = 5;
+// Porque devuelve una copia temporal de struct así que modificar la X se esa copia se perdería al instante y el compilador te lo prohibe.
 
-Console.WriteLine("unit1.Position.X = " + unit1Position.X);
+unit1.Position = new Position(x: 5, unit1.Position.Y);
+
+Console.WriteLine("unit1.Position.X = " + unit1.Position.X);
 
 /*
 ¿Cuándo usar un struct y cuándo una clase?
