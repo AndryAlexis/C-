@@ -3,17 +3,17 @@ public struct Point {
     private int _x;
     private int _y;
 
-    private int X { 
+    public int X { 
         get {
             return _x;
         }
-        set { _x = value; }
+        private set { _x = value; }
     }
-    private int Y { 
+    public int Y { 
         get {
             return _y;
         }
-        set { _y = value; }
+        private set { _y = value; }
     }
 
     public Point(int x, int y) {

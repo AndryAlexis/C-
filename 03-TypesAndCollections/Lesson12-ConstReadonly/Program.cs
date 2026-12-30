@@ -1,11 +1,12 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
-
-// GameConfig.DefaultSpawn = new Point(1, 1);
+﻿// GameConfig.DefaultSpawn = new Point(1, 1);
+// Esto es un error porque no se puede cambiar el valor de DefaultSpawn debido a que está declarado como static readonly
 
 Console.WriteLine("Max players: " + GameConfig.MaxPlayers);
 Console.WriteLine("Game title: " + GameConfig.GameTitle);
-Console.WriteLine("Default Spawn: " + GameConfig.StartedAt);
+Console.WriteLine("Default spwn: " + GameConfig.DefaultSpawn.X + " - " + GameConfig.DefaultSpawn.Y);
+Console.WriteLine("Started at: " + GameConfig.StartedAt);
+
+
 
 GameConfig.StartingScores[0] = 50;
 Console.WriteLine("Starting Scores updated: " + GameConfig.StartingScores[0]);
